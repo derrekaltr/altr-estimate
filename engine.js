@@ -236,6 +236,13 @@ ALTR.gates = function (lead) {
   return rows;
 };
 
+/* Creators declared here are always present in the dashboard's Creators tab (merged on load, kept
+   across "Clear sample data"). Add a row per referrer; the dashboard holds the editable state
+   (split, signed date, W-9) once the row exists. */
+ALTR.CREATORS = [
+  { handle: '@isa', split: 40, notes: 'Added 2026-12-01. Links: ?c=isa (light) · ?c=isa&d=dark (dark).' }
+];
+
 /* Blockers before a creator's unique funnel link may be issued. */
 ALTR.creatorGates = function (c) {
   const out = [];
