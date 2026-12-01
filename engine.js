@@ -13,8 +13,8 @@ const ALTR = { VERSION: 'engine-1', REF_RATE: 0.10 };
 
 /* ================= consent (versioned — bump ver on ANY wording change) ================= */
 ALTR.CONSENT = {
-  ver: 'cw-1',
-  text: "I'm happy to be contacted about licensing my business's data, and for the details I provide to be shared with vetted data-licensing buyers for that purpose. I understand any estimate is an indication only — not an offer — and I can withdraw at any time."
+  ver: 'cw-2',
+  text: "I'm happy to be contacted about licensing my business's data or joining a paid data-collection program, and for the details I provide to be shared with vetted buyers and program operators for those purposes. I understand any estimate is an indication only — not an offer — and I can withdraw at any time."
 };
 
 /* ================= estimate (docs/04 rubric) =================
@@ -54,7 +54,33 @@ ALTR.estimate = function (x) {
   }
   if (x.calls) flags.push('Call recordings without AI-training consent are excluded from this estimate entirely — consent-to-record is not consent-to-train.');
   if (x.status && x.status !== 'operating') notes.push('Winding-down / closed companies qualify with several buyers — often the fastest closes.');
+  if (ALTR.egoFit(x)) {
+    const eg = ALTR.egoEstimate(x.handsOnEmp || x.emp);
+    notes.push('EGO-FIT: hands-on team also fits the monthly recording program (no headcount/age minimum) — operator-estimated $' + eg.moLo.toLocaleString() + '–$' + eg.moHi.toLocaleString() + '/month to the business. Indication only.');
+  }
   return { lo: Math.round(lo || 0), hi: Math.round(hi || 0), routed, blocked, flags, notes };
+};
+
+/* ================= egocentric recurring program (docs/13) =================
+   PolyShares -> Amelia Robotics. Figures from the 2026-11-30 call + Origin Data
+   Partners guide; the referral rate is UNVERIFIED until terms are in writing.
+   gateOpen stays false until docs/13 Part A clears — gates() enforces it. */
+ALTR.EGO = {
+  gateOpen: false,
+  perEmpMoLo: 500, perEmpMoHi: 2000,   /* what the business earns, per recording employee / month (operator estimate) */
+  refPerEmpYr: 1000,                   /* referral side: $1 per approved hour ≈ $1K per employee / year (call benchmark) */
+  verticals: ['plumbing', 'hvac', 'electrical', 'construction', 'auto services', 'farms', 'nurseries',
+    'event venues', 'warehouses', 'manufacturing', 'carpentry', 'restaurants', 'commercial kitchens',
+    'commercial cleaning', 'food manufacturing', 'retail', 'grocery', 'hotels', 'hair salons',
+    'barbershops', 'phone repair']
+};
+/* Fit = operating, no GDPR exposure, hands-on physical work (x.handsOn). No minimum headcount, no minimum age. */
+ALTR.egoFit = function (x) {
+  return (!x.status || x.status === 'operating') && !x.eu && !!x.handsOn;
+};
+ALTR.egoEstimate = function (emp) {
+  emp = +emp || 0;
+  return { moLo: emp * ALTR.EGO.perEmpMoLo, moHi: emp * ALTR.EGO.perEmpMoHi, refYr: emp * ALTR.EGO.refPerEmpYr };
 };
 
 /* ================= lanes (docs/07 routing table, encoded) ================= */
@@ -69,6 +95,16 @@ ALTR.LANES = [
       'Collect written indications — never sign exclusivity before all are in',
       'LOI → close → commission; creator split paid within 15 days of month-end' ],
     reqDocs: ['Consent record (timestamped, versioned)'] },
+  { id: 'ego', label: 'Egocentric · recurring robotics data', pill: 'accent',
+    targets: ['PolyShares → Amelia Robotics'],
+    fee: '$1 per approved recording hour, paid monthly (≈$1K/employee/yr benchmark — unverified until first payout)',
+    nextSteps: [
+      'GATE (docs/13): referral-partner account live + terms in writing before ANY lead is routed',
+      'Consent record on file',
+      'The business signs up through our referral link itself — click + submit is the attribution, never hand details sideways',
+      'Own-domain rule: outreach runs under our domain and refers to the program — never presented as a PolyShares/Amelia campaign',
+      'Downsell: operational-history passes in hands-on verticals get this offer; Tier-1 leads keep tier1 and get an ego-fit flag (trifecta)' ],
+    reqDocs: ['Consent record', 'Referral-partner terms in writing (archived screenshot/email)'] },
   { id: 'small', label: 'Small company · OpenTrain-first', pill: 'neutral',
     targets: ['OpenTrain'],
     fee: 'Buyer referral fee if offered, else success fee',
@@ -122,14 +158,17 @@ ALTR.LANES = [
 ];
 ALTR.laneById = function (id) { return ALTR.LANES.find(function (l) { return l.id === id; }) || null; };
 
-/* Routing decision. Thresholds (decided 2026-11-16, resolving the docs/07 vs code conflict):
-   >=20 employees + 3+ years -> tier1; 10-19 -> small; <10 -> small (3+ yrs) ; <3 yrs -> park.
-   Status closed/winding -> dead. Transaction/POS flow -> altdata when not tier1-qualified. */
+/* Routing decision. Thresholds (decided 2026-11-16, resolving the docs/07 vs code conflict;
+   ego inserted 2026-12-01 per the PolyShares call — docs/13):
+   >=20 employees + 3+ years -> tier1 (ego offered as add-on, not the lane);
+   hands-on team below tier1 -> ego (no headcount or age minimum);
+   txflow -> altdata; 3+ yrs -> small; else park. Closed/winding -> dead. */
 ALTR.route = function (x, est) {
   est = est || ALTR.estimate(x);
   if (est.blocked || x.eu) return 'blocked';
   if (x.status && x.status !== 'operating') return 'dead';
   if (x.emp >= 20 && x.yrs >= 3) return 'tier1';
+  if (ALTR.egoFit(x)) return 'ego';
   if (x.txflow) return 'altdata';
   if (x.yrs >= 3) return 'small';
   return 'park';
@@ -178,6 +217,12 @@ ALTR.gates = function (lead) {
     rows.push({ hot: true, t: 'Consent to refer not recorded — get it before any buyer sees contact details' });
   if (lead.lane === 'altdata' && !lead.sfDoc && inPlay)
     rows.push({ hot: true, t: 'Alt-data lane: success-fee agreement must be signed BEFORE the intro (docs/07)' });
+  if (lead.lane === 'ego' && inPlay) {
+    if (!ALTR.EGO.gateOpen)
+      rows.push({ hot: true, t: 'Ego lane gate CLOSED (docs/13): referral-partner account + written terms required before this lead is routed' });
+    if (!lead.refLink)
+      rows.push({ hot: false, t: 'No referral-link signup recorded — credit only exists once the business submits through our link' });
+  }
   if (lead.sfDoc && +lead.recd > 0 && lead.lane === 'tier1')
     rows.push({ hot: true, t: 'Both a success-fee agreement and a buyer referral fee on this lead — §2.4 requires disclosure, no double payment' });
   const exp = ALTR.attribExpiry(lead);

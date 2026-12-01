@@ -213,10 +213,21 @@
       <div class="tier"><span class="t-size">75–250 people</span><span class="t-band">$500K–$1.5M band</span><span class="t-note">top-tier programs</span></div>
       <div class="tier"><span class="t-size">250+ people</span><span class="t-band">$1M–$3M band</span><span class="t-note">largest published deals</span></div>
       <div class="tier"><span class="t-size">10–19 people</span><span class="t-band">$10K–$100K band</span><span class="t-note">smaller buyers</span></div>
-      <div class="tier"><span class="t-size">Under 10 · or &lt;3 yrs of records</span><span class="t-band">alternative routes</span><span class="t-note">or a 12-month recheck</span></div>
+      <div class="tier"><span class="t-size">Under 10 · or &lt;3 yrs of records</span><span class="t-band">monthly recording program</span><span class="t-note">hands-on teams — no minimums</span></div>
       <div class="tier"><span class="t-size">Closed business · any size</span><span class="t-band">archive buyers</span><span class="t-note">often the fastest deals</span></div>
     </div>
     <p class="q-foot">Peak headcount counts, even if you're smaller now. Bands come from published buyer programs.</p>
+  </div>
+
+  <h2>Hands-on team? There's a second way to get paid</h2>
+  <div class="qualify">
+    <p style="margin:0 0 10px">Licensing your records is a <strong>one-off deal with size floors</strong>. Separately, robotics companies now pay hands-on businesses <strong>monthly</strong> for first-person recordings of work their team is already doing — a phone in a simple head mount, paid per approved recording hour. No records change hands.</p>
+    <ul style="margin:0;padding-left:18px">
+      <li>No minimum team size and no minimum history — a 3-person crew qualifies</li>
+      <li>Typically <strong>$500–$2,000 per recording employee per month</strong> (the program's own estimate)</li>
+      <li>Live in weeks and paid monthly — usually the faster, likelier route for smaller teams</li>
+    </ul>
+    <p class="q-foot">The same 2-minute estimate covers both — one extra question tells us which fits, and you get a straight answer either way.</p>
   </div>
 
   <h2>Everything is de-identified first</h2>
@@ -281,7 +292,7 @@
 
     <section class="step" data-title="The work itself">
       <h3>What kind of work is in those records?</h3>
-      <p class="why">Specialist and regulated fields — clinical, legal, finance, niche logistics — command a multiple of generic data. <strong>Complete workflow chains</strong> (a ticket followed from open to resolution, a project start to finish) are especially valuable. Ongoing sales/transaction data opens a separate, recurring route.</p>
+      <p class="why">Specialist and regulated fields — clinical, legal, finance, niche logistics — command a multiple of generic data. <strong>Complete workflow chains</strong> (a ticket followed from open to resolution, a project start to finish) are especially valuable. Ongoing sales/transaction data opens a separate, recurring route. And <strong>hands-on roles unlock the monthly recording program</strong> — no size floor at all.</p>
       <fieldset>
       <div class="f"><label class="q" for="domain">Line of work</label>
       <select id="domain">
@@ -289,6 +300,9 @@
         <option value="standard" selected>Standard business</option>
         <option value="generic">Generic / commodity</option>
       </select></div>
+      <div class="f"><label class="q" for="handsOnEmp">How many of your team do hands-on physical work?</label>
+      <input type="number" id="handsOnEmp" min="0" value="0" inputmode="numeric">
+      <div style="color:var(--sub);font-size:.82rem;margin-top:5px">Field, shop floor, bench, kitchen, warehouse or driving roles. Enter 0 if none — desk roles don't count here.</div></div>
       <label class="chk" style="margin-top:12px"><input type="checkbox" id="workflows"> Complete workflow chains exist (ticket→resolution, full project lifecycles)</label>
       <label class="chk"><input type="checkbox" id="txflow"> E-commerce, POS or transaction flow (ongoing sales data)</label>
       </fieldset>
@@ -318,6 +332,19 @@
     <div id="explain" style="color:var(--sub);font-size:.95rem"></div>
     <div id="flags"></div>
     <button type="button" class="sec" onclick="editAnswers()">Edit my answers</button>
+  </div>
+
+  <div class="card" id="egoCard" style="border-color:var(--accent);box-shadow:0 2px 10px rgba(184,51,106,.12)">
+    <div class="rangehead" id="egoHead"></div>
+    <div class="range" id="egoRange" style="font-size:1.6rem"></div>
+    <div id="egoExplain" style="color:var(--sub);font-size:.95rem"></div>
+    <ul style="margin:12px 0 0;padding-left:18px;font-size:.93rem">
+      <li>Your crew records the work they're <strong>already doing</strong> — a phone in a simple head mount</li>
+      <li>Paid per approved recording hour, <strong>monthly</strong> — not a one-off</li>
+      <li>No minimum team size, no minimum history, and you can stop any time</li>
+      <li>No business records are handed over — this is new footage, not your files</li>
+    </ul>
+    <div class="note" id="egoDisc" style="margin-top:12px"></div>
   </div>
 
   <div class="card" id="interest">
@@ -354,6 +381,7 @@
   <div id="faqSecs">
   <h2>Questions people ask</h2>
   <details><summary>Is this legit?</summary><p>AI companies pay to license historical business records to train models — micro1, OpenTrain, Nyne and others publish their programs publicly, so you can check them yourself. Our job is making those buyers compete for yours.</p></details>
+  <details><summary>What's the monthly recording program?</summary><p>Robotics companies pay hands-on businesses for first-person video of work their team is already doing — a phone sits in a simple head mount while your crew works as normal. Hours are reviewed and paid monthly, and the program's own estimate is $500–$2,000 per recording employee per month. None of your business records are handed over, there's no minimum team size, and you can stop whenever you want. We refer you to the program and are paid by its operator — never by you.</p></details>
   <details><summary>What does it cost me?</summary><p>Nothing, ever. The buyer side pays us when a deal closes — if no deal closes, nobody pays anything.</p></details>
   <details><summary>Who sees my information?</summary><p>Until you send your code, nobody — this page stores nothing and sends nothing. After you send it, one operator reviews it. Your contact details are only shared with a buyer after you've confirmed on a call that you want quotes.</p></details>
   <details><summary>What happens after I send my code?</summary><p>A human calls or emails you, usually within 2 business days, walks through the details, and — only if you want to proceed — submits your profile to 2–4 buyers in parallel. You compare their written indications and sign only what you like.</p></details>
@@ -366,6 +394,9 @@
     dead-company archive comparables). Actual offers come from buyers after their own review, and may
     differ materially or not be made at all. Nothing here is a commitment by anyone to pay anything.
     Exclusivity, which can raise prices, is intentionally excluded from this number.
+    Monthly recording-program figures are the program operator's published per-employee estimate;
+    actual amounts depend entirely on hours recorded and approved by the program, and are likewise
+    an indication, not an offer or a guarantee of acceptance or payment.
     <br><br>
     Privacy: this page runs entirely in your browser. It sets no cookies, uses no analytics, and
     transmits nothing. Your answers leave your device only inside the code you choose to send.
@@ -378,7 +409,8 @@
 /* Set this to your monitored ops inbox before publishing. */
 var OPS_EMAIL = 'derrek@altrmgmt.com';
 
-var lastEst = null, lastX = null, lastLane = null;
+var lastEst = null, lastX = null, lastLane = null, lastEgo = null;
+function fmtMo(n) { return '$' + (+n || 0).toLocaleString('en-US'); }
 
 /* ---- creator attribution: ?c=handle (or #c=handle), kept across refresh ---- */
 function creatorHandle() {
@@ -410,6 +442,8 @@ function readAnswers() {
     region: g('region').value,
     cats: catList.length, catList: catList,
     domain: g('domain').value,
+    handsOnEmp: +g('handsOnEmp').value || 0,
+    handsOn: (+g('handsOnEmp').value || 0) > 0,
     workflows: g('workflows').checked, txflow: g('txflow').checked,
     thirdparty: g('thirdparty').checked, calls: g('calls').checked,
     pii: g('pii').checked, eu: g('eu').checked
@@ -426,7 +460,7 @@ function startWizard() {
   document.getElementById('heroSecs').style.display = 'none';
   document.getElementById('introSecs').style.display = 'none';
   document.getElementById('faqSecs').style.display = 'none';
-  ['result','interest','codeout'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+  ['result','egoCard','interest','codeout'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
   showWizStep(0);
 }
 function showWizStep(i) {
@@ -452,7 +486,7 @@ function stepNext() {
   else { document.getElementById('wizard').style.display = 'none'; runEstimate(); }
 }
 function editAnswers() {
-  ['result','interest','codeout'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+  ['result','egoCard','interest','codeout'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
   document.getElementById('faqSecs').style.display = 'none';
   document.getElementById('wizard').style.display = 'block';
   showWizStep(0);
@@ -473,20 +507,45 @@ function runEstimate() {
     extraNotes.push('Operating business: some buyers also pay for periodic data refreshes — potential recurring revenue over the next 24 months. We review this on the call.');
   if (!lastEst.blocked && lastX.txflow)
     extraNotes.push('Your ongoing transaction flow may also fit recurring data-feed licensing — paid yearly rather than one-off.');
+  /* the ego card replaces the engine's EGO-FIT note on this page */
+  var pageNotes = lastEst.notes.filter(function (n) { return n.indexOf('EGO-FIT:') !== 0; });
   flags.innerHTML = lastEst.flags.map(function (x) { return '<div class="flag">⚠️ ' + x + '</div>'; }).join('') +
-                    lastEst.notes.concat(extraNotes).map(function (x) { return '<div class="note">' + x + '</div>'; }).join('');
+                    pageNotes.concat(extraNotes).map(function (x) { return '<div class="note">' + x + '</div>'; }).join('');
+  var egoFit = ALTR.egoFit(lastX);
+  lastEgo = egoFit ? ALTR.egoEstimate(lastX.handsOnEmp || lastX.emp) : null;
   if (lastEst.blocked) {
     head.textContent = 'One thing to resolve first';
     range.textContent = '—';
     explain.textContent = 'Your data includes EU/UK contacts, which brings European privacy law into play. That needs a specialist look before anyone can quote it. You can still leave your details below and we\'ll come back to you on next steps rather than guess.';
   } else if (lastEst.routed) {
-    head.textContent = 'Below the big buyers\' floors — but there are routes';
-    range.textContent = lastEst.hi ? 'up to ' + ALTR.fmt(lastEst.hi) : '—';
-    explain.textContent = 'Straight answer: at this size or history, you\'re under the floors most AI-training buyers set. Real options remain — smaller buyers, archive buyers, or a 12-month recheck. Leave your details and we\'ll tell you which applies.';
+    if (lastEgo) {
+      head.textContent = 'Below the licensing floors — but you fit the faster program';
+      range.textContent = lastEst.hi ? 'license: up to ' + ALTR.fmt(lastEst.hi) : '—';
+      explain.textContent = 'Straight answer: at this size or history, you\'re under the floors most AI-training buyers set for a one-off license. But with a hands-on team, you likely qualify for the monthly recording program below — it has no minimums, pays monthly, and usually starts much faster.';
+    } else {
+      head.textContent = 'Below the big buyers\' floors — but there are routes';
+      range.textContent = lastEst.hi ? 'up to ' + ALTR.fmt(lastEst.hi) : '—';
+      explain.textContent = 'Straight answer: at this size or history, you\'re under the floors most AI-training buyers set. Real options remain — smaller buyers, archive buyers, or a 12-month recheck. Leave your details and we\'ll tell you which applies.';
+    }
   } else {
     head.textContent = 'Indicative range (non-exclusive)';
     range.textContent = ALTR.fmt(lastEst.lo) + ' – ' + ALTR.fmt(lastEst.hi);
     explain.textContent = 'An estimate from market benchmarks, not an offer — real numbers come from buyers after their review.';
+  }
+  /* egocentric monthly card: the headline route when below floor, an add-on when licensing already qualifies */
+  var egoCard = document.getElementById('egoCard');
+  if (lastEgo) {
+    var primary = lastEst.routed || lastLane === 'ego';
+    var n = lastX.handsOnEmp || lastX.emp;
+    document.getElementById('egoHead').textContent = primary ? 'Your likely route · monthly recording program' : 'On top of a license · monthly recording program';
+    document.getElementById('egoRange').textContent = fmtMo(lastEgo.moLo) + ' – ' + fmtMo(lastEgo.moHi) + ' / month';
+    document.getElementById('egoExplain').textContent = (primary
+      ? 'Based on your ' + n + ' hands-on ' + (n === 1 ? 'person' : 'people') + ', this is what the recording program estimates a business like yours earns each month. It pays faster than a license and smaller teams are exactly who it\'s built for.'
+      : 'Separate from any license: your ' + n + ' hands-on ' + (n === 1 ? 'person' : 'people') + ' could also earn the business an estimated monthly amount through the recording program — many businesses do both.');
+    document.getElementById('egoDisc').textContent = 'Program operator\'s estimate at $500–$2,000 per recording employee per month. Actual amounts depend entirely on approved recording hours — this is an indication, not an offer or a guarantee.';
+    egoCard.style.display = 'block';
+  } else {
+    egoCard.style.display = 'none';
   }
   document.getElementById('interest').style.display = 'block';
   document.getElementById('codeout').style.display = 'none';
@@ -508,6 +567,7 @@ function makeCode() {
     creator: refHandle ? '@' + refHandle : '', attrib: refHandle ? 'Public link' : 'Direct',
     consent: { ts: new Date().toISOString(), ver: ALTR.CONSENT.ver, method: 'public-form' },
     answers: lastX, est: { lo: lastEst.lo, hi: lastEst.hi, routed: lastEst.routed, blocked: lastEst.blocked },
+    ego: lastEgo ? { moLo: lastEgo.moLo, moHi: lastEgo.moHi, handsOnEmp: lastX.handsOnEmp } : null,
     lane: lastLane
   };
   var code = ALTR.encodeLead(payload);
