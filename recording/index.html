@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Get paid to record the work your team already does — ALTR</title>
+<!-- Two designs, one page, one backend. ?d=dark picks the PhoneFlow-style dark design; default is the ALTR light design.
+     The choice sticks for the session (like ?c=) and is stamped into the lead code as "design" so the dashboard can see which converted. -->
+<script>
+(function () {
+  var m = location.search.match(/[?&]d=([^&]+)/) || location.hash.match(/[#&]d=([^&]+)/);
+  var d = m ? decodeURIComponent(m[1]) : '';
+  try { if (d) sessionStorage.setItem('altr_d', d); else d = sessionStorage.getItem('altr_d') || ''; } catch (e) {}
+  d = d === 'dark' ? 'dark' : 'light';
+  window.ALTR_DESIGN = d;
+  document.documentElement.setAttribute('data-theme', d);
+  var fonts = d === 'dark'
+    ? 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..700&family=IBM+Plex+Mono:wght@400;500&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = fonts; document.head.appendChild(l);
+})();
+</script>
+<script>
+/* load only the chosen design's stylesheet, synchronously, so there is no flash of the other design */
+document.write('<link rel="stylesheet" href="../theme-' + (window.ALTR_DESIGN === 'dark' ? 'dark' : 'light') + '.css">');
+</script>
+<noscript><link rel="stylesheet" href="../theme-light.css"></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <span class="mark" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><img src="../altr-a.png" alt=""></span>
+    <span class="name">ALTR<span>Recording program</span></span>
+  </header>
+
+  <div class="refbar" id="refbar"></div>
+
+  <div id="heroSecs">
+  <p class="kicker">For hands-on businesses · free check</p>
+  <h1>
+    <span class="h1-lede">Robotics companies pay businesses monthly to record work their team already does.</span>
+    <span class="h1-hero">See what your team <em class="hl">could earn</em>.</span>
+  </h1>
+
+  <ul class="trust">
+    <li>Free · about 1 minute</li>
+    <li>No minimum team size</li>
+    <li>Nothing leaves your browser until you send it</li>
+  </ul>
+  <p class="market">The program operator estimates $500–$2,000 per recording employee per month — indicative, never an offer.</p>
+
+  <button id="estBtnHero" onclick="startWizard()">Check if we qualify</button>
+  </div>
+
+  <div id="introSecs">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Answer three quick questions about your business and team. No contact details needed for the estimate.</li>
+    <li>See the monthly range the program estimates for a team your size.</li>
+    <li>Want in? Send us your code — a person walks you through setup, and you only sign what you like.</li>
+  </ol>
+
+  <h2>What the program is</h2>
+  <div class="qualify">
+    <p style="margin:0 0 10px">Robotics companies need first-person footage of real work to train robots. Your crew does the job they already do; a phone in a simple head mount records it.</p>
+    <ul style="margin:0;padding-left:18px">
+      <li>Paid <strong>per approved recording hour</strong>, monthly — not a one-off</li>
+      <li><strong>No minimum team size</strong> and no minimum years in business — a 3-person crew qualifies</li>
+      <li><strong>No business records are handed over</strong> — this is new footage, not your files</li>
+      <li>You can stop at any time</li>
+    </ul>
+    <p class="q-foot">Typical setup is live in weeks. Hours are reviewed and approved by the program before payment.</p>
+  </div>
+
+  <h2>Who qualifies</h2>
+  <div class="qualify">
+    <p style="margin:0 0 10px">Any operating business whose people do <strong>hands-on physical work</strong>. Fields the program lists today:</p>
+    <p id="vertList" style="margin:0"></p>
+    <p class="q-foot">Mostly desk work? The recording program won't fit — but years of business records can be licensed separately.
+    <a class="xlink" href="../">See the licensing estimate →</a></p>
+  </div>
+  </div>
+
+  <div class="ctacard" id="ctaCard">
+    <p><strong>Ready to see your number?</strong><br>Three quick questions. No contact details needed for the estimate itself.</p>
+    <button id="estBtn" onclick="startWizard()">Start the 1-minute check</button>
+  </div>
+
+  <form id="estform" onsubmit="return false">
+  <div id="wizard" style="display:none">
+    <div class="progress-wrap"><div class="progress-track"><div class="progress-bar" id="progBar"></div></div><span class="progress-text" id="progText"></span></div>
+
+    <section class="step" data-title="The basics">
+      <h3>Is the business running today?</h3>
+      <p class="why">The recording program needs an operating business — your team records the work as it happens. (Closed or winding-down businesses can still license their records; that is a separate estimate.)</p>
+      <fieldset>
+      <div class="f"><label class="q" for="status">Status</label>
+      <select id="status"><option value="operating">Operating</option><option value="winding">Winding down</option><option value="closed">Closed / dissolved</option></select></div>
+      </fieldset>
+    </section>
+
+    <section class="step" data-title="Your team">
+      <h3>How many people do hands-on physical work?</h3>
+      <p class="why">Count only the people whose work is physical — on the bench, in the kitchen, on site, on the floor. Office and desk roles don't record. This number drives the estimate.</p>
+      <fieldset>
+      <div class="f"><label class="q" for="handsOnEmp">Hands-on employees</label>
+      <input type="number" id="handsOnEmp" min="0" value="3" inputmode="numeric"></div>
+      <div class="f"><label class="q" for="vertical">Line of work</label>
+      <select id="vertical"></select></div>
+      </fieldset>
+      <div class="err" id="teamErr">A number is needed — your best estimate is fine.</div>
+    </section>
+
+    <section class="step" data-title="Where you operate">
+      <h3>Last one — where is the business based?</h3>
+      <p class="why">The program is live for US businesses first; elsewhere we'll tell you honestly whether it's open yet. Recording in the EU/UK brings European privacy law into play, so that needs a specialist look first.</p>
+      <fieldset>
+      <div class="f"><label class="q" for="region">Headquarters</label>
+      <select id="region"><option value="core">United States</option><option value="other">Elsewhere</option></select></div>
+      <label class="chk"><input type="checkbox" id="eu"> We operate in the EU/UK or would be recording there</label>
+      </fieldset>
+    </section>
+
+    <div class="wiznav">
+      <button type="button" class="sec" id="backBtn" onclick="stepBack()">Back</button>
+      <button type="button" id="nextBtn" onclick="stepNext()">Continue</button>
+    </div>
+  </div>
+
+  <div class="card" id="result">
+    <div class="rangehead" id="rangehead">Straight answer</div>
+    <div class="range" id="range"></div>
+    <div id="explain" style="color:var(--sub);font-size:.95rem"></div>
+    <div id="flags"></div>
+    <button type="button" class="sec" onclick="editAnswers()">Edit my answers</button>
+  </div>
+
+  <div class="card ego" id="egoCard">
+    <div class="rangehead" id="egoHead"></div>
+    <div class="range" id="egoRange"></div>
+    <div id="egoExplain" style="color:var(--sub);font-size:.95rem"></div>
+    <ul style="margin:12px 0 0;padding-left:18px;font-size:.93rem">
+      <li>Your crew records the work they're <strong>already doing</strong> — a phone in a simple head mount</li>
+      <li>Paid per approved recording hour, <strong>monthly</strong></li>
+      <li>No minimum team size, no minimum history, and you can stop any time</li>
+      <li>No business records are handed over</li>
+    </ul>
+    <div class="note" id="egoDisc" style="margin-top:12px"></div>
+    <button type="button" class="sec" onclick="editAnswers()">Edit my answers</button>
+  </div>
+
+  <div class="card" id="interest">
+    <h2 style="margin-top:0">Get set up — takes 30 seconds.</h2>
+    <p style="color:var(--sub);font-size:.95rem;margin:0 0 6px">A human reviews every submission — no bots, no spam. We only reach out about this program.</p>
+    <div class="fgrid">
+    <div class="f"><label class="q" for="bizname">Business name</label>
+    <input type="text" id="bizname" autocomplete="organization" placeholder="Acme Logistics LLC"></div>
+    <div class="f"><label class="q" for="yourname">Your name</label>
+    <input type="text" id="yourname" autocomplete="name" placeholder="Jane Smith"></div>
+    <div class="f"><label class="q" for="email">Email</label>
+    <input type="email" id="email" autocomplete="email" placeholder="jane@acme.com"></div>
+    <div class="f"><label class="q" for="phone">Phone</label>
+    <input type="tel" id="phone" autocomplete="tel" placeholder="(555) 010-0199"></div>
+    </div>
+    <div class="consentbox">
+      <input type="checkbox" id="consent">
+      <label for="consent" id="consentText"></label>
+    </div>
+    <div class="consentver" id="consentVer"></div>
+    <div class="err" id="interestErr"></div>
+    <button onclick="makeCode()">Create my code</button>
+  </div>
+
+  <div class="card" id="codeout">
+    <h2 style="margin-top:0">Your lead code</h2>
+    <p style="color:var(--sub);font-size:.95rem;margin:0">This code holds your answers. <strong>Nothing has been sent yet</strong> — it goes to a human only when you send it one of these ways:</p>
+    <textarea id="codebox" readonly></textarea>
+    <button class="sec" id="copyBtn" onclick="copyCode()">Copy code</button>
+    <a id="mailBtn"><button class="sec" type="button">Email it instead</button></a>
+    <p class="sent-note" id="sendHint"></p>
+  </div>
+  </form>
+
+  <div id="faqSecs">
+  <h2>Questions people ask</h2>
+  <details><summary>Is this legit?</summary><p>Robotics companies publicly run paid data-collection programs for first-person work footage — it is how robots learn real tasks. Our job is getting your business into one and making sure the terms are plain. You never pay anything.</p></details>
+  <details><summary>What does it cost me?</summary><p>Nothing, ever. The program side pays us a referral amount for approved hours — if nothing is recorded, nobody pays anything.</p></details>
+  <details><summary>What about my employees?</summary><p>Nobody records unless they agree to. The program's consent and privacy terms for recording employees are walked through on the call, before anything is set up.</p></details>
+  <details><summary>Who sees my information?</summary><p>Until you send your code, nobody — this page stores nothing and sends nothing. After you send it, one operator reviews it and contacts you.</p></details>
+  <details><summary>What happens after I send my code?</summary><p>A human calls or emails you, usually within 2 business days, confirms the fit, and explains the program's terms and setup. You decide whether to go ahead.</p></details>
+  <details><summary>How is the person who shared this link involved?</summary><p>People who share this page are paid partners: if your business joins the program after they introduce you, they receive a share of what the program side pays us. It costs you nothing and doesn't change your terms.</p></details>
+  </div>
+
+  <div class="fine">
+    <strong>This is an estimate, not an offer.</strong> The monthly figure is the program operator's published
+    per-employee estimate multiplied by the hands-on headcount you entered. Actual amounts depend entirely on
+    hours recorded and approved by the program, and are an indication only — not an offer, and not a
+    guarantee of acceptance or payment. Nothing here is a commitment by anyone to pay anything.
+    <br><br>
+    Privacy: this page runs entirely in your browser. It sets no cookies and transmits none of your
+    answers. Your answers leave your device only inside the code you choose to send.
+  </div>
+</div>
+
+<script src="../engine.js"></script>
+<script>
+/* Set this to your monitored ops inbox before publishing. */
+var OPS_EMAIL = 'derrek@altrmgmt.com';
+
+var lastX = null, lastEgo = null, lastLane = null, lastFit = false;
+function fmtMo(n) { return '$' + (+n || 0).toLocaleString('en-US'); }
+
+/* ---- creator attribution: ?c=handle (or #c=handle), kept across refresh ---- */
+function creatorHandle() {
+  var m = location.search.match(/[?&]c=([^&]+)/) || location.hash.match(/[#&]c=([^&]+)/);
+  var h = m ? decodeURIComponent(m[1]) : '';
+  try {
+    if (h) sessionStorage.setItem('altr_c', h);
+    else h = sessionStorage.getItem('altr_c') || '';
+  } catch (e) {}
+  return h.replace(/^@/, '');
+}
+var refHandle = creatorHandle();
+/* cross-links between the two estimate pages keep the referrer and design */
+(function () { var q = []; if (refHandle) q.push('c=' + encodeURIComponent(refHandle)); if (window.ALTR_DESIGN === 'dark') q.push('d=dark');
+  Array.prototype.forEach.call(document.querySelectorAll('a.xlink'), function (a) { if (q.length) a.href = a.getAttribute('href') + '?' + q.join('&'); }); })();
+
+/* ---- optional click counting for referral links (conversions are already tracked by the lead code) ----
+   Set COUNTER_SITE to a GoatCounter site code (free, no cookies, no personal data) and every visit is
+   counted under /ref/<handle>/<design>, so each referrer's clicks and each design's share are visible there.
+   Leave empty and nothing loads. */
+var COUNTER_SITE = '';
+if (COUNTER_SITE) {
+  window.goatcounter = { path: '/ref/' + (refHandle || 'direct') + '/' + (window.ALTR_DESIGN || 'light') + '/recording', no_onload: false };
+  var cs = document.createElement('script'); cs.async = true; cs.src = 'https://gc.zgo.at/count.js';
+  cs.setAttribute('data-goatcounter', 'https://' + COUNTER_SITE + '.goatcounter.com/count'); document.head.appendChild(cs);
+}
+if (refHandle) {
+  var rb = document.getElementById('refbar');
+  rb.style.display = 'block';
+  rb.textContent = 'Referred by @' + refHandle + ' — a paid partner of ALTR. Your numbers are not affected.';
+}
+
+document.getElementById('consentText').textContent = ALTR.CONSENT.text;
+document.getElementById('consentVer').textContent = 'Consent wording version ' + ALTR.CONSENT.ver + ' — recorded with your submission.';
+
+/* verticals come from the engine so the page and the dashboard agree */
+(function () {
+  var vs = ALTR.EGO.verticals.slice();
+  document.getElementById('vertList').textContent = vs.join(' · ') + ' — and similar hands-on work.';
+  var sel = document.getElementById('vertical');
+  vs.concat(['other hands-on work']).forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v.charAt(0).toUpperCase() + v.slice(1); sel.appendChild(o); });
+})();
+
+function readAnswers() {
+  var g = function (id) { return document.getElementById(id); };
+  var n = +g('handsOnEmp').value || 0;
+  return { status: g('status').value, handsOnEmp: n, handsOn: n > 0, vertical: g('vertical').value, region: g('region').value, eu: g('eu').checked };
+}
+
+/* ---- step wizard ---- */
+var wizStep = -1, wizSteps = null;
+function wizEls() { return wizSteps || (wizSteps = Array.prototype.slice.call(document.querySelectorAll('#wizard .step'))); }
+function startWizard() {
+  document.getElementById('ctaCard').style.display = 'none';
+  document.getElementById('wizard').style.display = 'block';
+  document.getElementById('heroSecs').style.display = 'none';
+  document.getElementById('introSecs').style.display = 'none';
+  document.getElementById('faqSecs').style.display = 'none';
+  ['result','egoCard','interest','codeout'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+  showWizStep(0);
+}
+function showWizStep(i) {
+  var steps = wizEls();
+  wizStep = i;
+  steps.forEach(function (s, j) { s.classList.toggle('active', j === i); });
+  document.getElementById('backBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
+  document.getElementById('nextBtn').textContent = i === steps.length - 1 ? 'See my estimate' : 'Continue';
+  document.getElementById('progBar').style.width = ((i + 1) / steps.length * 100) + '%';
+  document.getElementById('progText').textContent = (i + 1) + ' of ' + steps.length + ' · ' + steps[i].getAttribute('data-title');
+  document.getElementById('wizard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function stepBack() { if (wizStep > 0) showWizStep(wizStep - 1); }
+function stepNext() {
+  var steps = wizEls();
+  if (wizStep === 1) {
+    var ok = document.getElementById('handsOnEmp').value !== '';
+    document.getElementById('teamErr').style.display = ok ? 'none' : 'block';
+    if (!ok) return;
+  }
+  if (wizStep < steps.length - 1) showWizStep(wizStep + 1);
+  else { document.getElementById('wizard').style.display = 'none'; runEstimate(); }
+}
+function editAnswers() {
+  ['result','egoCard','interest','codeout'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+  document.getElementById('faqSecs').style.display = 'none';
+  document.getElementById('wizard').style.display = 'block';
+  showWizStep(0);
+}
+
+function runEstimate() {
+  document.getElementById('faqSecs').style.display = 'block';
+  lastX = readAnswers();
+  lastFit = ALTR.egoFit(lastX);
+  lastEgo = lastFit ? ALTR.egoEstimate(lastX.handsOnEmp) : null;
+  var res = document.getElementById('result'), ego = document.getElementById('egoCard');
+  var n = lastX.handsOnEmp;
+  if (lastFit) {
+    lastLane = 'ego';
+    document.getElementById('egoHead').textContent = 'Your estimate · monthly recording program';
+    document.getElementById('egoRange').textContent = fmtMo(lastEgo.moLo) + ' – ' + fmtMo(lastEgo.moHi) + ' / month';
+    document.getElementById('egoExplain').textContent = 'Based on your ' + n + ' hands-on ' + (n === 1 ? 'person' : 'people') + ', this is what the program estimates a business like yours earns each month' +
+      (lastX.region === 'other' ? '. You\'re outside the US, so we\'ll confirm on the call whether the program is open where you are yet.' : '.');
+    document.getElementById('egoDisc').textContent = 'Program operator\'s estimate at $500–$2,000 per recording employee per month. Actual amounts depend entirely on approved recording hours — this is an indication, not an offer or a guarantee.';
+    ego.style.display = 'block'; res.style.display = 'none';
+  } else {
+    var head = document.getElementById('rangehead'), explain = document.getElementById('explain');
+    document.getElementById('range').textContent = '—';
+    document.getElementById('flags').innerHTML = '';
+    if (lastX.eu) {
+      lastLane = 'blocked';
+      head.textContent = 'One thing to resolve first';
+      explain.textContent = 'Recording in the EU/UK brings European privacy law into play, which needs a specialist look before the program can take you on. You can still leave your details below and we\'ll come back to you about it.';
+    } else if (lastX.status !== 'operating') {
+      lastLane = 'dead';
+      head.textContent = 'The recording program needs an operating business';
+      explain.textContent = 'Your team records the work as it happens, so a closed or winding-down business can\'t take part. Its records can still be licensed — that\'s a separate, one-off estimate.';
+      document.getElementById('flags').innerHTML = '<div class="note"><a class="xlink" href="../">See the licensing estimate →</a></div>';
+    } else {
+      lastLane = 'park';
+      head.textContent = 'No hands-on roles — no fit for now';
+      explain.textContent = 'The program pays for footage of physical work, so with no hands-on roles there is nothing to record. If that changes, come back. Years of business records can be licensed separately.';
+      document.getElementById('flags').innerHTML = '<div class="note"><a class="xlink" href="../">See the licensing estimate →</a></div>';
+    }
+    res.style.display = 'block'; ego.style.display = 'none';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#flags a.xlink'), function (a) { var q = []; if (refHandle) q.push('c=' + encodeURIComponent(refHandle)); if (window.ALTR_DESIGN === 'dark') q.push('d=dark'); if (q.length) a.href = '../?' + q.join('&'); });
+  document.getElementById('interest').style.display = 'block';
+  document.getElementById('codeout').style.display = 'none';
+  (lastFit ? ego : res).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function makeCode() {
+  var g = function (id) { return document.getElementById(id); };
+  var err = g('interestErr');
+  err.style.display = 'none';
+  if (!lastX) { runEstimate(); }
+  var biz = g('bizname').value.trim(), name = g('yourname').value.trim();
+  var email = g('email').value.trim(), phone = g('phone').value.trim();
+  if (!biz || !name || !email) { err.textContent = 'Business name, your name, and email are needed so a human can follow up.'; err.style.display = 'block'; return; }
+  if (!g('consent').checked) { err.textContent = 'The consent box is required — we can\'t refer you to the program without it.'; err.style.display = 'block'; return; }
+  var payload = {
+    v: 1, t: 'lead', ts: new Date().toISOString(),
+    biz: biz, name: name, email: email, phone: phone,
+    creator: refHandle ? '@' + refHandle : '', attrib: refHandle ? 'Public link' : 'Direct',
+    design: window.ALTR_DESIGN || 'light', program: 'recording',
+    consent: { ts: new Date().toISOString(), ver: ALTR.CONSENT.ver, method: 'public-form' },
+    answers: lastX, est: { lo: 0, hi: 0, routed: false, blocked: !!lastX.eu },
+    ego: lastEgo ? { moLo: lastEgo.moLo, moHi: lastEgo.moHi, handsOnEmp: lastX.handsOnEmp } : null,
+    lane: lastLane
+  };
+  var code = ALTR.encodeLead(payload);
+  g('codebox').value = code;
+  g('mailBtn').href = 'mailto:' + OPS_EMAIL + '?subject=' + encodeURIComponent('ALTR recording-program lead — ' + biz) + '&body=' + encodeURIComponent(code);
+  g('sendHint').textContent = refHandle
+    ? 'Fastest route: copy the code and DM it to @' + refHandle + ' — they\'ll pass it straight to the team.'
+    : 'Copy the code and send it to whoever shared this page with you, or email it with the button above.';
+  g('codeout').style.display = 'block';
+  g('codeout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyCode() {
+  var t = document.getElementById('codebox');
+  t.select(); t.setSelectionRange(0, 99999);
+  try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); }
+  var b = document.getElementById('copyBtn'); b.textContent = 'Copied ✓';
+  setTimeout(function () { b.textContent = 'Copy code'; }, 1600);
+}
+</script>
+</body>
+</html>
