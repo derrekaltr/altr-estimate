@@ -16,13 +16,12 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Two designs, one page, one backend. ?d=dark picks the PhoneFlow-style dark design; default is the ALTR light design.
-     The choice sticks for the session (like ?c=) and is stamped into the lead code as "design" so the dashboard can see which converted. -->
+     The choice comes from the link only and is stamped into the lead code as "design" so the dashboard can see which converted. -->
 <script>
 (function () {
+  /* the design comes from the link only (never remembered), so every link opens exactly the design it names */
   var m = location.search.match(/[?&]d=([^&]+)/) || location.hash.match(/[#&]d=([^&]+)/);
-  var d = m ? decodeURIComponent(m[1]) : '';
-  try { if (d) sessionStorage.setItem('altr_d', d); else d = sessionStorage.getItem('altr_d') || ''; } catch (e) {}
-  d = d === 'dark' ? 'dark' : 'light';
+  var d = (m ? decodeURIComponent(m[1]) : '') === 'dark' ? 'dark' : 'light';
   window.ALTR_DESIGN = d;
   document.documentElement.setAttribute('data-theme', d);
   var fonts = d === 'dark'
